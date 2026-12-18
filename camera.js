@@ -90,21 +90,32 @@ function track() {
   }
 }
 
+// 映像が表示エリアのどこに、どの大きさで映っているか
+// （スマホでは object-fit:cover で縦長エリアいっぱいに表示し、はみ出した部分は切れる）
+function view(r) {
+  const el = source, mw = el && (el.videoWidth || el.naturalWidth), mh = el && (el.videoHeight || el.naturalHeight);
+  if (!mw || !mh) return { ox: 0, oy: 0, dw: r.width, dh: r.height };
+  const fit = getComputedStyle(el).objectFit;
+  if (fit !== 'cover' && fit !== 'contain') return { ox: 0, oy: 0, dw: r.width, dh: r.height };
+  const s = (fit === 'cover' ? Math.max : Math.min)(r.width / mw, r.height / mh), dw = mw * s, dh = mh * s;
+  return { ox: (r.width - dw) / 2, oy: (r.height - dh) / 2, dw, dh };
+}
+
 function draw() {
-  const r = ov.getBoundingClientRect(), dpr = devicePixelRatio || 1;
+  const r = ov.getBoundingClientRect(), dpr = devicePixelRatio || 1, v = view(r);
   ov.width = r.width * dpr; ov.height = r.height * dpr;
   const g = ov.getContext('2d'); g.scale(dpr, dpr); g.clearRect(0, 0, r.width, r.height);
   const col = { over: '#e0483a', raw: '#5aa9ff', done: '#ffc548' };
-  g.font = '700 14px "Zen Kaku Gothic New",sans-serif';
+  g.font = '700 14px "Zen Maru Gothic",sans-serif';
   for (const d of dets) {
-    const x = d.x * r.width, y = d.y * r.height, w = d.w * r.width, h = d.h * r.height;
+    const x = v.ox + d.x * v.dw, y = v.oy + d.y * v.dh, w = d.w * v.dw, h = d.h * v.dh;
     const sel = d.piece && window.YK.S.sel === d.piece.id, c = col[d.key] || '#ffffff';
     g.strokeStyle = c; g.setLineDash(d.piece ? [] : [6, 4]); g.lineWidth = sel ? 5 : 3;
     g.strokeRect(x, y, w, h); g.setLineDash([]);
     const t = (d.piece ? window.PARTS.find(p => p.id === d.piece.part).name + '：' : '') + d.label + ' ' + Math.round(d.conf * 100) + '%';
-    const tw = g.measureText(t).width + 10, ty = Math.max(0, y - 22);
-    g.fillStyle = c; g.fillRect(x, ty, tw, 22);
-    g.fillStyle = '#140b06'; g.fillText(t, x + 5, ty + 16);
+    const tw = g.measureText(t).width + 10, ty = Math.max(0, y - 22), tx = Math.min(Math.max(0, x), Math.max(0, r.width - tw));
+    g.fillStyle = c; g.fillRect(tx, ty, tw, 22);
+    g.fillStyle = '#140b06'; g.fillText(t, tx + 5, ty + 16);
   }
 }
 
@@ -151,7 +162,8 @@ async function openFile(file) {
 // 箱をクリック → いま選んでいる肉とつなぐ
 ov.addEventListener('click', e => {
   const S = window.YK.S, pc = S.pieces.find(p => p.id === S.sel); if (!pc) return;
-  const r = ov.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+  const r = ov.getBoundingClientRect(), v = view(r);
+  const x = (e.clientX - r.left - v.ox) / v.dw, y = (e.clientY - r.top - v.oy) / v.dh;
   const d = dets.find(d => x >= d.x && x <= d.x + d.w && y >= d.y && y <= d.y + d.h);
   if (!d) return;
   for (const o of S.pieces) if (o !== pc && o.link && Math.hypot(o.link.cx - d.cx, o.link.cy - d.cy) < .05) o.link = null;

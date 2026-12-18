@@ -57,6 +57,13 @@ label.lb{display:flex;align-items:center;gap:8px;font-weight:700;font-size:13px;
 /* カメラ */
 .stage{position:relative;background:#060505;border:1px solid var(--line);border-radius:var(--r2);overflow:hidden;min-height:260px}
 .stage video,.stage img{display:block;width:100%;height:auto}
+/* スマホ幅：カメラの表示エリアを縦長に大きくする（映像はエリアいっぱい、写真は全体が見えるように） */
+@media(max-width:900px){
+ .stage{aspect-ratio:4/5;min-height:0}
+ .stage video,.stage img{position:absolute;inset:0;width:100%;height:100%}
+ .stage video{object-fit:cover}
+ .stage img{object-fit:contain}
+}
 #cam-ov{position:absolute;inset:0;width:100%;height:100%;cursor:crosshair}
 #cam-empty{position:absolute;inset:0;display:grid;place-items:center;color:var(--mute);font-size:14px;text-align:center;padding:20px;
  background:radial-gradient(circle at 50% 55%,rgba(255,122,47,.16),transparent 60%),repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0 1px,transparent 1px 28px),repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0 1px,transparent 1px 28px)}
