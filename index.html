@@ -29,7 +29,7 @@
 </header>
 
 <main class="grid">
-<section class="card cam-card" aria-label="カメラ">
+<section class="card" aria-label="カメラ">
  <div class="card-h"><h2>カメラ</h2><small>網の真上から</small></div>
  <div class="stage" id="cam-stage">
   <video id="cam-video" playsinline muted hidden></video>
@@ -47,21 +47,15 @@
   <span style="color:#5aa9ff"><i></i>生焼け</span><span style="color:#ffc548"><i></i>焼けた</span><span style="color:#e0483a"><i></i>焼きすぎ</span><span style="color:var(--mute)"><i class="dash"></i>未接続</span>
  </div>
  <p class="tip">「網の上」で肉を選ぶ（または「網にのせる」でのせる）→ カメラの枠をクリックすると、その肉とつながります。</p>
- <!-- スマホ幅のときだけ表示：カメラは上に固定したまま、下の内容をタブで切り替える -->
- <nav class="tabs" id="tabs" role="tablist" aria-label="表示の切り替え">
-  <button role="tab" data-tab="grill" aria-selected="true">網の上</button>
-  <button role="tab" data-tab="add" aria-selected="false">網にのせる</button>
-  <button role="tab" data-tab="ref" aria-selected="false">目安・しくみ</button>
- </nav>
 </section>
 
-<section class="card panel on" data-panel="grill" aria-label="判定">
+<section class="card" aria-label="判定">
  <div class="card-h"><h2>網の上</h2><small>選ぶと詳しく表示</small></div>
  <div class="chips" id="list"></div>
  <div id="detail"></div>
 </section>
 
-<section class="card span2 panel" data-panel="add" aria-labelledby="h-add">
+<section class="card span2" aria-labelledby="h-add">
  <div class="card-h"><h2 id="h-add">網にのせる</h2></div>
  <div class="addgrid">
   <div>
@@ -82,13 +76,13 @@
  </div>
 </section>
 
-<section class="card panel" data-panel="ref" aria-labelledby="h-ref">
+<section class="card" aria-labelledby="h-ref">
  <div class="card-h"><h2 id="h-ref"><span id="r-temp"></span>での食べごろ目安</h2></div>
  <p class="tip" style="margin:-6px 0 14px">標準の厚さで両面を焼いた合計時間。赤いバーは中心まで必ず火を通す部位。</p>
  <div class="ref" id="ref"></div>
 </section>
 
-<section class="card panel" data-panel="ref" aria-label="判定のしくみ">
+<section class="card" aria-label="判定のしくみ">
  <div class="card-h"><h2>判定のしくみ</h2></div>
  <div class="info">
   <div><h3>判定の組み合わせ方</h3><p>時間が足りていて、カメラも「焼けた」なら食べてOK。カメラが「焼けた」でも時間が足りなければ、内臓系は中がまだの可能性があるので待ちます。時間は足りていてもカメラが「生焼け」なら、もう少し焼きます。</p></div>
@@ -115,18 +109,6 @@ const installBtn = document.getElementById('pwa-install');
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installPrompt = e; installBtn.hidden = false; });
 installBtn.addEventListener('click', async () => { if (!installPrompt) return; installPrompt.prompt(); await installPrompt.userChoice; installPrompt = null; installBtn.hidden = true; });
 addEventListener('appinstalled', () => { installBtn.hidden = true; });
-
-// スマホ幅：タブで「網の上／網にのせる／目安・しくみ」を切り替える（カメラは上に固定のまま）
-const tabs = [...document.querySelectorAll('#tabs [data-tab]')];
-function showTab(name) {
-  tabs.forEach(b => b.setAttribute('aria-selected', b.dataset.tab === name));
-  document.querySelectorAll('.panel').forEach(p => p.classList.toggle('on', p.dataset.panel === name));
-  const cam = document.querySelector('.cam-card');
-  if (getComputedStyle(cam).position === 'sticky' && scrollY > cam.offsetTop) scrollTo({ top: cam.offsetTop });
-}
-tabs.forEach(b => b.addEventListener('click', () => showTab(b.dataset.tab)));
-// 肉を網にのせたら「網の上」に戻る
-document.getElementById('f-add').addEventListener('click', () => showTab('grill'));
 </script>
 </body>
 </html>
