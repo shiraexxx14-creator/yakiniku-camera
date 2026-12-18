@@ -145,8 +145,13 @@ function show(el) {
 async function startCamera() {
   try { await loadModel(); } catch (e) { return; }
   try {
-    stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment', width: { ideal: 1280 } }, audio: false });
+    // スマホ幅では表示枠と同じ縦横比の映像を頼む（切れる部分を減らす。対応していないカメラはそのまま）
+    const mobile = matchMedia('(max-width:900px)').matches, sr = $('cam-stage').getBoundingClientRect();
+    const want = { facingMode: 'environment', width: { ideal: 1280 } };
+    if (mobile && sr.width && sr.height) want.aspectRatio = { ideal: sr.width / sr.height };
+    stream = await navigator.mediaDevices.getUserMedia({ video: want, audio: false });
     video.srcObject = stream; await video.play(); show(video);
+    if (mobile) $('cam-stage').scrollIntoView({ block: 'start', behavior: 'smooth' });
     $('cam-start').textContent = 'カメラ動作中';
   } catch (e) { setStatus('カメラを開けません: ' + e.message + '（画像・動画で試すこともできます）'); }
 }

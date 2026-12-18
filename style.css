@@ -57,9 +57,15 @@ label.lb{display:flex;align-items:center;gap:8px;font-weight:700;font-size:13px;
 /* カメラ */
 .stage{position:relative;background:#060505;border:1px solid var(--line);border-radius:var(--r2);overflow:hidden;min-height:260px}
 .stage video,.stage img{display:block;width:100%;height:auto}
-/* スマホ幅：カメラの表示エリアを縦長に大きくする（映像はエリアいっぱい、写真は全体が見えるように） */
+/* スマホ幅：カメラの表示エリアを画面の幅いっぱい・ほぼ画面の高さまで広げる
+   （映像はエリアいっぱい、写真は全体が見えるように） */
 @media(max-width:900px){
- .stage{aspect-ratio:4/5;min-height:0}
+ .app{padding-inline:12px}
+ .card{padding:14px}
+ .cam-card{padding-top:0;overflow:hidden}
+ .cam-card .card-h{display:none}
+ .stage{margin-inline:-26px;border-radius:0;border-inline:0;border-top:0;
+  height:calc(100svh - 132px);min-height:360px;max-height:900px}
  .stage video,.stage img{position:absolute;inset:0;width:100%;height:100%}
  .stage video{object-fit:cover}
  .stage img{object-fit:contain}
