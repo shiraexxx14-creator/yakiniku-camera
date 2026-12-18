@@ -126,3 +126,34 @@ label.lb{display:flex;align-items:center;gap:8px;font-weight:700;font-size:13px;
 .info{display:grid;gap:12px}
 .info div{padding:14px 16px;border-radius:var(--r2);background:var(--card2);border:1px solid var(--line)}
 .info p{margin:0;color:var(--mute);font-size:13.5px}
+
+/* ===== スマホ幅：カメラを上に固定し、下をタブで切り替える ===== */
+.tabs{display:none}
+@media(max-width:900px){
+ .app{padding-inline:10px}
+ .grid{gap:12px}
+ .topbar{margin-bottom:12px}
+ .brand p,.pills .pill{display:none}
+ /* カメラ：画面の上に貼り付いたまま */
+ .cam-card{position:sticky;top:0;z-index:10;padding:10px;border-radius:0 0 18px 18px;margin-inline:-10px;
+  background:rgba(12,11,10,.94);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:0;
+  padding-top:max(10px,env(safe-area-inset-top))}
+ .cam-card .card-h,.cam-card .tip{display:none}
+ /* 映像は画面の高さの3割まで。枠の位置がずれないよう、映像の大きさに合わせて縮める */
+ .stage{width:fit-content;max-width:100%;margin-inline:auto;min-height:0}
+ .stage video,.stage img{width:auto;max-width:100%;max-height:27vh;margin:0 auto}
+ .stage:has(#cam-empty:not([hidden])){width:100%;min-height:18vh}
+ .toolbar{margin-top:8px;gap:6px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+ .toolbar button,.toolbar .filebtn{min-height:34px;padding:5px 12px;font-size:13px;white-space:nowrap;flex:none}
+ .hint{margin-top:6px;font-size:12px}
+ .cam-card .legend{display:none}
+ /* タブ */
+ .tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-top:10px;padding:4px;border-radius:999px;background:var(--card2);border:1px solid var(--line)}
+ .tabs button{min-height:36px;padding:4px 6px;border:0;border-radius:999px;background:transparent;font-size:13.5px;color:var(--mute);justify-content:center}
+ .tabs button[aria-selected=true]{background:var(--ink);color:#120c08}
+ .panel:not(.on){display:none}
+ .panel{scroll-margin-top:0}
+ #detail{margin-top:10px}
+ .big{font-size:34px;margin:8px 0 4px}
+ .nums strong{font-size:22px}
+}
