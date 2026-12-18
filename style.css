@@ -1,0 +1,128 @@
+/* ===== 見た目（色は :root の変数を変えるとまとめて変わります） ===== */
+:root{color-scheme:dark;
+ --bg:#0c0b0a;--card:rgba(255,255,255,.035);--card2:rgba(255,255,255,.06);--line:rgba(255,255,255,.09);--line2:rgba(255,255,255,.16);
+ --ink:#f6f3ef;--mute:#a19a93;--ember:#ff7a2f;--ember2:#ffad66;--red:#ff5d50;--gold:#ffc548;--blue:#5aa9ff;
+ --r:22px;--r2:14px;--shadow:0 1px 0 rgba(255,255,255,.05) inset,0 20px 40px -24px rgba(0,0,0,.8)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color:var(--ink);font:15px/1.65 "Zen Maru Gothic","Hiragino Maru Gothic ProN","Yu Gothic",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip;
+ background:radial-gradient(900px 420px at 12% -8%,rgba(255,122,47,.22),transparent 60%),radial-gradient(700px 380px at 100% 0,rgba(255,197,72,.08),transparent 60%),var(--bg)}
+.app{max-width:1280px;margin:0 auto;padding:clamp(14px,2.4vw,28px);
+ padding-top:max(clamp(14px,2.4vw,28px),env(safe-area-inset-top));padding-bottom:max(clamp(14px,2.4vw,28px),env(safe-area-inset-bottom))}
+.install{min-height:30px;padding:4px 12px;font-size:12.5px;background:var(--ink);color:#120c08;border-color:var(--ink)}
+.install:hover{background:#fff}
+h1,h2,h3{margin:0;font-weight:800;letter-spacing:-.02em;line-height:1.2}
+h2{font-size:18px}
+h3{font-size:15px;margin-bottom:6px}
+[hidden]{display:none!important}
+
+/* 上のバー */
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+.brand{display:flex;align-items:center;gap:14px}
+.logo{width:44px;height:44px;border-radius:14px;flex:none;background:conic-gradient(from 200deg,var(--gold),var(--ember),var(--red),var(--ember),var(--gold));box-shadow:0 8px 28px -6px rgba(255,122,47,.7);position:relative}
+.logo::after{content:"";position:absolute;inset:11px;border-radius:50%;background:var(--bg);box-shadow:0 0 0 3px rgba(255,255,255,.08) inset}
+.brand h1{font-size:clamp(20px,2.6vw,26px)}
+.brand p{margin:2px 0 0;color:var(--mute);font-size:13px}
+.pills{display:flex;gap:8px;flex-wrap:wrap}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-size:12.5px;color:var(--mute)}
+.pill::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--ember);box-shadow:0 0 10px var(--ember)}
+
+/* カード */
+.grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:18px;align-items:start}
+.span2{grid-column:1/-1}
+@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:clamp(16px,2vw,22px);box-shadow:var(--shadow);backdrop-filter:blur(12px)}
+.card-h{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:14px}
+.card-h small{color:var(--mute);font-size:12.5px}
+
+/* ボタン・入力 */
+button,input{font:inherit;color:inherit}
+button,.filebtn{min-height:40px;padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:var(--card2);cursor:pointer;display:inline-flex;align-items:center;gap:6px;font-weight:600;font-size:14px;transition:background .15s,border-color .15s,transform .1s}
+button:hover,.filebtn:hover{border-color:var(--line2);background:rgba(255,255,255,.09)}
+button:active{transform:scale(.98)}
+button:disabled{opacity:.4;cursor:not-allowed}
+.filebtn{position:relative}
+.filebtn input{position:absolute;opacity:0;width:1px;height:1px}
+.filebtn:focus-within,:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+button.go{background:linear-gradient(180deg,var(--ember2),var(--ember));color:#1d0c02;border-color:transparent;box-shadow:0 8px 22px -8px rgba(255,122,47,.85)}
+button.go:hover{filter:brightness(1.07)}
+button.warn{background:rgba(255,93,80,.12);border-color:rgba(255,93,80,.35);color:#ff8b80}
+button.warn:hover{background:rgba(255,93,80,.2)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+input[type=range]{width:100%;height:30px;accent-color:var(--ember);cursor:pointer}
+input[type=checkbox]{width:18px;height:18px;accent-color:var(--ember)}
+input[type=number]{width:5em;min-height:40px;padding:6px 12px;border-radius:12px;border:1px solid var(--line);background:rgba(0,0,0,.35);font-size:15px;font-variant-numeric:tabular-nums}
+label.lb{display:flex;align-items:center;gap:8px;font-weight:700;font-size:13px;color:var(--mute);letter-spacing:.02em;margin:18px 0 8px}
+.out{color:var(--ink);background:var(--card2);border-radius:999px;padding:1px 10px;font-size:12.5px;font-variant-numeric:tabular-nums}
+
+/* カメラ */
+.stage{position:relative;background:#060505;border:1px solid var(--line);border-radius:var(--r2);overflow:hidden;min-height:260px}
+.stage video,.stage img{display:block;width:100%;height:auto}
+#cam-ov{position:absolute;inset:0;width:100%;height:100%;cursor:crosshair}
+#cam-empty{position:absolute;inset:0;display:grid;place-items:center;color:var(--mute);font-size:14px;text-align:center;padding:20px;
+ background:radial-gradient(circle at 50% 55%,rgba(255,122,47,.16),transparent 60%),repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0 1px,transparent 1px 28px),repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0 1px,transparent 1px 28px)}
+.toolbar{margin-top:12px}
+.hint{display:flex;align-items:center;gap:8px;color:var(--mute);font-size:13px;margin:12px 0 0}
+.hint::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--mute);flex:none}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin:10px 0 0;font-size:13px;color:var(--mute)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:12px;height:12px;border-radius:4px;border:2px solid currentColor}
+.legend .dash{border-style:dashed}
+.tip{color:var(--mute);font-size:13px;margin:8px 0 0}
+
+/* 網の上の一覧 */
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:flex;flex-direction:column;align-items:stretch;gap:4px;padding:10px 14px;min-width:120px;text-align:left;border-radius:var(--r2);font-weight:700}
+.chip[aria-pressed=true]{border-color:var(--ember);background:rgba(255,122,47,.12);box-shadow:0 0 0 3px rgba(255,122,47,.15)}
+.chip small{font-size:12px;color:var(--mute);font-weight:500}
+.mini{height:4px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden}
+.mini i{display:block;height:100%;background:var(--ember);border-radius:99px;transition:width .4s}
+
+/* 判定（選んだ肉） */
+#detail{--k:var(--ember);margin-top:14px;border:1px solid color-mix(in srgb,var(--k) 35%,var(--line));border-radius:var(--r);padding:clamp(16px,2vw,22px);
+ background:linear-gradient(180deg,color-mix(in srgb,var(--k) 14%,transparent),transparent 55%),var(--card);transition:border-color .3s}
+#detail.k-ready{--k:var(--gold)}#detail.k-flip{--k:var(--ember)}#detail.k-over,#detail.k-char{--k:var(--red)}#detail.k-wait{--k:var(--blue)}
+.meta{color:var(--mute);font-size:13px}
+#d-name{font-size:20px;font-weight:800;letter-spacing:-.01em}
+.big{font-size:clamp(32px,4.6vw,46px);font-weight:900;letter-spacing:-.03em;line-height:1.05;margin:12px 0 6px;color:var(--k)}
+.badge{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:800;padding:3px 12px;border-radius:99px;background:rgba(255,93,80,.16);color:#ff8b80;border:1px solid rgba(255,93,80,.35)}
+.badge::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.badge.ok{background:rgba(255,197,72,.16);color:var(--gold);border-color:rgba(255,197,72,.4)}
+#d-cue{margin:8px 0 16px;font-size:16px}
+.two,.nums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0 16px}
+.two div,.nums div{background:var(--card2);border:1px solid var(--line);border-radius:var(--r2);padding:10px 14px}
+.two span,.nums span{display:block;font-size:12px;color:var(--mute);font-weight:600}
+.two strong{font-size:18px}
+.nums strong{font-size:28px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.bar{position:relative;height:12px;margin-top:22px;border-radius:99px;background:linear-gradient(90deg,#3a1a22 0%,#8a4a2a 50%,var(--gold) 50%,var(--gold) 67.5%,#c24435 67.5%,#c24435 90%,#3b3532 90%)}
+.bar b{position:absolute;top:50%;width:20px;height:20px;margin:-10px 0 0 -10px;background:#fff;border-radius:50%;box-shadow:0 0 0 4px rgba(0,0,0,.55),0 0 18px color-mix(in srgb,var(--k) 70%,transparent);transition:left .4s}
+.bar u{position:absolute;top:-4px;bottom:-4px;border-left:2px dashed rgba(255,255,255,.55)}
+.scale{position:relative;height:22px;font-size:12px;color:var(--mute);margin-top:10px}
+.scale span{position:absolute;top:0;white-space:nowrap;transform:translateX(-50%)}
+.scale span:first-child{transform:none}.scale span:last-child{transform:none}
+.steps{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:8px}
+.steps li{padding:10px 14px;border-radius:var(--r2);background:var(--card2);border:1px solid var(--line);font-size:14px}
+.steps em{font-style:normal;font-weight:800;display:block;font-size:12px;color:var(--ember2);letter-spacing:.03em}
+.note{margin:14px 0 0;padding:12px 14px;border-radius:var(--r2);background:rgba(255,93,80,.08);border:1px solid rgba(255,93,80,.25);font-size:14px}
+.empty{color:var(--mute);margin:0}
+
+/* 網にのせる */
+.addgrid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(16px,3vw,36px)}
+@media(max-width:900px){.addgrid{grid-template-columns:minmax(0,1fr)}}
+.addgrid label.lb:first-child{margin-top:0}
+.pick{padding:7px 14px;font-size:13.5px}
+.pick[aria-pressed=true]{background:var(--ink);color:#120c08;border-color:var(--ink)}
+.addfoot{margin-top:18px;gap:14px}
+.check{display:inline-flex;align-items:center;gap:8px;color:var(--mute);font-size:14px;cursor:pointer}
+
+/* 食べごろ目安 */
+.ref{display:grid;gap:8px}
+.rr{display:grid;grid-template-columns:8em minmax(0,1fr) 6em;gap:12px;align-items:center;font-size:14px}
+.rr .t{height:10px;border-radius:99px;background:rgba(255,255,255,.06);position:relative;overflow:hidden}
+.rr .t i{position:absolute;inset:0 auto 0 0;background:linear-gradient(90deg,var(--ember),var(--ember2));border-radius:99px}
+.rr .t i.m{background:linear-gradient(90deg,#d8392e,var(--red))}
+.rr span:last-child{text-align:right;color:var(--mute);font-variant-numeric:tabular-nums}
+
+/* 説明 */
+.info{display:grid;gap:12px}
+.info div{padding:14px 16px;border-radius:var(--r2);background:var(--card2);border:1px solid var(--line)}
+.info p{margin:0;color:var(--mute);font-size:13.5px}

@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>カメラ焼け具合チェッカー</title>
+<!-- スマホアプリ（PWA）用の設定 -->
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0c0b0a">
+<link rel="icon" href="icons/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="焼け具合">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+
+<header class="topbar">
+ <div class="brand"><span class="logo" aria-hidden="true"></span>
+  <div><h1>カメラ焼け具合チェッカー</h1><p>カメラのAI判定 × 網の温度と焼いた時間で、レバー・ホルモンの食べごろを判断</p></div>
+ </div>
+ <div class="pills"><span class="pill">YOLO 3段階判定</span><span class="pill">部位10種</span><button class="install" id="pwa-install" hidden>ホーム画面に追加</button></div>
+</header>
+
+<main class="grid">
+<section class="card" aria-label="カメラ">
+ <div class="card-h"><h2>カメラ</h2><small>網の真上から</small></div>
+ <div class="stage" id="cam-stage">
+  <video id="cam-video" playsinline muted hidden></video>
+  <img id="cam-img" alt="" hidden>
+  <canvas id="cam-ov" aria-label="検出した肉。クリックで選択中の肉とつなぐ"></canvas>
+  <div id="cam-empty">網の真上からカメラを向けてください</div>
+ </div>
+ <div class="row toolbar">
+  <button class="go" id="cam-start">カメラを起動</button>
+  <label class="filebtn">画像・動画で試す<input type="file" id="cam-file" accept="image/*,video/*"></label>
+  <button id="cam-sample">見本画像</button>
+ </div>
+ <p class="hint" id="cam-status">カメラは未起動です</p>
+ <div class="legend" aria-label="枠の色">
+  <span style="color:#5aa9ff"><i></i>生焼け</span><span style="color:#ffc548"><i></i>焼けた</span><span style="color:#e0483a"><i></i>焼きすぎ</span><span style="color:var(--mute)"><i class="dash"></i>未接続</span>
+ </div>
+ <p class="tip">「網の上」で肉を選ぶ（または「網にのせる」でのせる）→ カメラの枠をクリックすると、その肉とつながります。</p>
+</section>
+
+<section class="card" aria-label="判定">
+ <div class="card-h"><h2>網の上</h2><small>選ぶと詳しく表示</small></div>
+ <div class="chips" id="list"></div>
+ <div id="detail"></div>
+</section>
+
+<section class="card span2" aria-labelledby="h-add">
+ <div class="card-h"><h2 id="h-add">網にのせる</h2></div>
+ <div class="addgrid">
+  <div>
+   <label class="lb" id="l-part">部位</label>
+   <div class="chips" id="parts" role="group" aria-labelledby="l-part"></div>
+   <label class="lb" for="f-th">厚さ <span class="out" id="o-th"></span></label>
+   <input type="range" id="f-th" min="2" max="25" step="1" value="8">
+  </div>
+  <div>
+   <label class="lb" id="l-heat">火の強さ・網の温度 <span class="out" id="o-temp"></span></label>
+   <div class="chips" id="heats" role="group" aria-labelledby="l-heat"></div>
+   <input type="range" id="f-temp" min="150" max="320" step="5" value="250" aria-label="網の温度">
+   <label class="lb">すでに焼いている時間</label>
+   <div class="row"><input type="number" id="f-min" min="0" max="30" value="0" aria-label="分"> 分 <input type="number" id="f-sec" min="0" max="59" step="5" value="0" aria-label="秒"> 秒</div>
+   <div class="row addfoot"><button class="go" id="f-add">網にのせる</button>
+    <label class="check"><input type="checkbox" id="f-snd" checked> 音で知らせる</label></div>
+  </div>
+ </div>
+</section>
+
+<section class="card" aria-labelledby="h-ref">
+ <div class="card-h"><h2 id="h-ref"><span id="r-temp"></span>での食べごろ目安</h2></div>
+ <p class="tip" style="margin:-6px 0 14px">標準の厚さで両面を焼いた合計時間。赤いバーは中心まで必ず火を通す部位。</p>
+ <div class="ref" id="ref"></div>
+</section>
+
+<section class="card" aria-label="判定のしくみ">
+ <div class="card-h"><h2>判定のしくみ</h2></div>
+ <div class="info">
+  <div><h3>判定の組み合わせ方</h3><p>時間が足りていて、カメラも「焼けた」なら食べてOK。カメラが「焼けた」でも時間が足りなければ、内臓系は中がまだの可能性があるので待ちます。時間は足りていてもカメラが「生焼け」なら、もう少し焼きます。</p></div>
+  <div><h3>AIの限界</h3><p>同梱のモデル（YakinikuAI）は焼肉全般を3段階で見分けるもので、レバーやホルモンだけで学習したものではありません。表面の色しか見えないので、中心の火の通りはわかりません。最後は断面で確かめてください。</p></div>
+  <div><h3>内臓は中心までしっかり</h3><p>食肉は「中心部75℃で1分以上」の加熱が目安（厚生労働省）。牛レバーの生食は2012年から、豚の肉・内臓の生食は2015年から禁止です。</p></div>
+ </div>
+</section>
+</main>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.22.0/dist/ort.min.js"></script>
+<script src="parts.js"></script>
+<script src="app.js"></script>
+<script src="camera.js"></script>
+<script>
+// スマホアプリ（PWA）：オフライン用の service-worker.js を登録し、
+// Android の Chrome では「ホーム画面に追加」ボタンを出す（iPhone は 共有 → ホーム画面に追加）
+if ('serviceWorker' in navigator) {
+  addEventListener('load', () => navigator.serviceWorker.register('service-worker.js').catch(e => console.warn('service worker:', e)));
+}
+let installPrompt = null;
+const installBtn = document.getElementById('pwa-install');
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); installPrompt = e; installBtn.hidden = false; });
+installBtn.addEventListener('click', async () => { if (!installPrompt) return; installPrompt.prompt(); await installPrompt.userChoice; installPrompt = null; installBtn.hidden = true; });
+addEventListener('appinstalled', () => { installBtn.hidden = true; });
+</script>
+</body>
+</html>
